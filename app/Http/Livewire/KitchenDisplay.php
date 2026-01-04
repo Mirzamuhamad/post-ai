@@ -76,7 +76,8 @@ class KitchenDisplay extends Component
         return view('livewire.kitchen-display', [
             'transactions' => $transactions,
             'itemSummary' => $itemSummary,
-            'counts' => $counts
+            'counts' => $counts,
+            'history' => (clone $baseCountQuery)->where('kitchen_status', 'selesai')->latest()->take(10)->get()
         ])->layout('components.layouts.kitchen'); // Reuse admin layout for now or create a blank one?
         // Actually, the template is a full page. I should probably use a blank layout or just return the view.
         // Let's use a blank layout for KDS.

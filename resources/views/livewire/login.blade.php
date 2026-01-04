@@ -1,5 +1,5 @@
 <div class="flex flex-col min-h-screen">
-    <header class="w-full border-b border-gray-200 bg-white px-6 py-3 shrink-0 z-10">
+    <!-- <header class="w-full border-b border-gray-200 bg-white px-6 py-3 shrink-0 z-10">
         <div class="max-w-[1440px] mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3 text-slate-900">
                 <div class="size-8 text-primary">
@@ -23,7 +23,7 @@
                 </button>
             </div>
         </div>
-    </header>
+    </header> -->
 
     <main class="flex-1 w-full relative flex items-center justify-center p-4 lg:p-6">
         <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-gray-200 flex flex-col lg:flex-row overflow-hidden min-h-[500px] lg:min-h-[600px]">
@@ -110,7 +110,7 @@
                             <div class="flex justify-between items-center">
                                 <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Sandi</span>
                                 @if($mode === 'login')
-                                    <a class="text-[10px] font-bold text-primary" href="#">Lupa?</a>
+                                    <!-- <a class="text-[10px] font-bold text-primary" href="#">Lupa?</a> -->
                                 @endif
                             </div>
                             <div class="relative">
@@ -154,7 +154,7 @@
 
                 <div class="mt-6 text-center">
                     <p class="text-[10px] text-slate-300">
-                        © 2025 SwiftPOS. v2.4
+                        © 2025 Mirza AI POS. v2.4
                     </p>
                 </div>
             </div>

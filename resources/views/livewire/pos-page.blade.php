@@ -1,4 +1,4 @@
-<div class="h-full flex flex-col">
+<div class="h-full flex flex-col" x-data="{ showLogoutModal: false }">
     <!-- Header -->
     <header class="shrink-0 flex items-center justify-between border-b border-border-light px-6 py-3 bg-surface-white z-20 shadow-sm">
         <div class="flex items-center gap-6">
@@ -24,12 +24,13 @@
             </a>
             <div class="h-6 w-px bg-border-light mx-2"></div>
             @endif
-            <a href="/logout" class="flex items-center gap-3 hover:bg-red-50 p-1.5 pr-3 rounded-full transition-colors group">
-                <div class="size-8 rounded-full bg-cover bg-center ring-2 ring-primary/20 group-hover:ring-red-500 transition-all" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBPH-IkRXNbo0SPafbaIi_66LkpUjwmN_eww8z6n_D5e7zuJK1MpkPqv8uyeAjkTlJRJqrs9FXft4n4secozBj-fgw_12yUvFJmYG9j7Zj1Z0BqFOFQwAeWFljhyvE5jWF2cwX_OXXBuptr9pwQDe0OxlZJl8VDRylc_SsNIRslOrW-h1rUnUpnhB4vphrO01k6g6oue62gfRsLaF31lnMOm8TBrCw5zRmRDIVAmD8RKjSQzzb-jTOlYPAeROfF0uBLJFFUmqcmy1q1');"></div>
+            
+            <div @click="showLogoutModal = true" class="flex items-center gap-3 hover:bg-red-50 p-1.5 pr-3 rounded-full transition-colors group cursor-pointer">
+                <div class="size-8 rounded-full bg-cover bg-center ring-2 ring-primary/20 group-hover:ring-red-500 transition-all" style='background-image: url("{{ auth()->user()->image ?? 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name) }}");'></div>
                 <div class="hidden lg:block text-left">
-                    <p class="text-sm font-medium leading-none text-text-main group-hover:text-red-600">Keluar</p>
+                    <p class="text-sm font-medium leading-none text-text-main group-hover:text-red-600">{{ auth()->user()->name }}</p>
                 </div>
-            </a>
+            </div>
         </div>
     </header>
 
@@ -215,4 +216,31 @@
             </div>
         </div>
     @endif
+
+    <!-- Logout Confirmation Modal (POS) -->
+    <div 
+        x-show="showLogoutModal" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        @click.away="showLogoutModal = false"
+        @keydown.escape.window="showLogoutModal = false"
+        class="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm"
+        style="display: none;"
+    >
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center overflow-hidden relative">
+            <div class="size-16 rounded-full bg-red-100 text-red-500 mx-auto flex items-center justify-center mb-4 text-3xl">
+                <span class="material-symbols-outlined text-[32px]">logout</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Ingin Keluar?</h3>
+            <p class="text-sm text-slate-500 mb-6">Sesi kasir akan diakhiri. Pastikan tidak ada transaksi yang menggantung.</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button @click="showLogoutModal = false" class="py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-colors">Batal</button>
+                <a href="/logout" class="py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm hover:bg-red-600 transition-colors flex items-center justify-center">Ya, Keluar</a>
+            </div>
+        </div>
+    </div>
 </div>
