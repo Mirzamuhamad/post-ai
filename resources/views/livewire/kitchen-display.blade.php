@@ -233,7 +233,7 @@
                 </h3>
                 <button @click="showHistoryModal = false" class="text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined">close</span></button>
             </div>
-            <div class="flex-1 overflow-y-auto p-0">
+            <div class="flex-1 overflow-y-auto p-0 no-scrollbar">
                 @forelse($history as $h)
                 <div class="p-4 border-b border-slate-50 last:border-0 hover:bg-slate-50/50 transition-colors">
                     <div class="flex justify-between items-start mb-2">
@@ -244,10 +244,11 @@
                                 <span class="text-xs bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded-full">Selesai</span>
                             </div>
                         </div>
-                        <span class="text-xs font-mono text-slate-500">{{ $h->updated_at->format('H:i') }}</span>
+                        <span class="text-xs font-mono text-slate-500" title="Lama Masak">Lama Masak : {{ $h->created_at->diff($h->updated_at)->format('%H:%I') }}</span>
                     </div>
                     <div class="text-xs text-slate-600 dark:text-slate-300">
                         @foreach($h->details as $d)
+                        
                             @if($d->product && $d->product->category && $d->product->category->needs_kitchen)
                                 <div>- {{ $d->quantity }}x {{ $d->name }}</div>
                             @endif

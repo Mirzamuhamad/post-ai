@@ -18,14 +18,20 @@ class KitchenDisplay extends Component
 
     public function startCooking($transactionId)
     {
-        Transaction::where('id', $transactionId)->update(['kitchen_status' => 'proses']);
-        session()->flash('message', 'Pesanan mulai dimasak.');
+        $transaction = Transaction::find($transactionId);
+        if ($transaction) {
+            $transaction->update(['kitchen_status' => 'proses']);
+            session()->flash('message', 'Pesanan mulai dimasak.');
+        }
     }
 
     public function markAsDone($transactionId)
     {
-        Transaction::where('id', $transactionId)->update(['kitchen_status' => 'selesai']);
-        session()->flash('message', 'Pesanan selesai dimasak.');
+        $transaction = Transaction::find($transactionId);
+        if ($transaction) {
+            $transaction->update(['kitchen_status' => 'selesai']);
+            session()->flash('message', 'Pesanan selesai dimasak.');
+        }
     }
 
     public function render()

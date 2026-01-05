@@ -145,8 +145,15 @@ class TransactionHistory extends Component
             $query->whereDate('created_at', '<=', $this->date_to);
         }
 
+        $countQuery = clone $query;
+        $totalTransactions = $countQuery->count();
+
+        // Ensure deterministic order for cursor pagination
+        $query->orderBy('id', 'desc');
+
         return view('livewire.transaction-history', [
-            'transactions' => $query->paginate($this->perPage)
+            'transactions' => $query->cursorPaginate($this->perPage),
+            'totalTransactions' => $totalTransactions
         ])->layout('components.layouts.admin');
     }
 }

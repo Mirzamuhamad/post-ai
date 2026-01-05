@@ -183,7 +183,7 @@
                                 <option value="100">100 Baris</option>
                             </select>
                             <p class="text-xs text-slate-400 font-medium whitespace-nowrap">
-                                Menampilkan {{ $transactions->firstItem() ?? 0 }} - {{ $transactions->lastItem() ?? 0 }} dari {{ $transactions->total() }} transaksi
+                                Menampilkan {{ $transactions->count() }} dari {{ $totalTransactions }} transaksi
                             </p>
                         </div>
                         <div class="font-medium">
